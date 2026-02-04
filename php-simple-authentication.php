@@ -30,7 +30,8 @@ class Php_Simple_Authentication {
 	 */
 	public function __construct( array $config ) {
 
-		$this->set_user();
+		// Attempt to set the user.
+		$this->set_user( $config['users'] );
 
 	}
 
@@ -62,5 +63,8 @@ class Php_Simple_Authentication {
 
 			}
 		}
+
+		// The loop finished with no found user.
+		$this->user = array();
 	}
 }
