@@ -4,10 +4,10 @@ With that said, this is not meant to be a super secure authentication method. Us
 
 ## Sample
 
-A sample of how this works can be found in the `samples` directory. To try it out clone this repo and run the following.
+A sample of how this works can be found in the `sample` directory. To try it out clone this repo and run the following.
 
 ```sh
-cd  php-simple-authentication/samples/
+cd  php-simple-authentication/sample/
 php -S localhost:80
 ```
 
