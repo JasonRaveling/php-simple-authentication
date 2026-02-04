@@ -11,13 +11,6 @@
 class Php_Simple_Authentication {
 
 	/**
-	 * Flag if the user is authenticated. Will be TRUE for a successfully authenticated user.
-	 *
-	 * @var bool
-	 */
-	public readonly bool $authenticated;
-
-	/**
 	 * Details of the authenticated user.
 	 *
 	 * @var string
@@ -37,36 +30,10 @@ class Php_Simple_Authentication {
 	 */
 	public function __construct( array $config ) {
 
-		$this->set_user( $config['users'] );
-		$this->set_authenticated();
+		$this->set_user();
 
 	}
 
-
-
-
-
-
-
-	/**
-	 * Checks if a used has been set and sets $this->authenticated.
-	 *
-	 * @return void
-	 */
-	private function set_authenticated() {
-
-		// Default to false.
-		$authenticated = false;
-
-		// Check if a valid user has been set.
-		if ( ! empty( $this->user ) ) {
-
-			$authenticated = true;
-
-		}
-
-		$this->authenticated = $authenticated;
-	}
 
 
 
@@ -76,8 +43,6 @@ class Php_Simple_Authentication {
 	/**
 	 * Set the current user type based on the current authenticated user.
 	 *
-	 * @param array $users The configuration for users.
-	 *
 	 * @return void
 	 */
 	private function set_user( array $users ) {
@@ -85,8 +50,13 @@ class Php_Simple_Authentication {
 		// Loop over each configured user type.
 		foreach ( $users as $user ) {
 
+			// Check if a password matches a configured user.
 			if ( isset( $_GET ) && array_key_exists( 'password', $_GET ) && in_array( $_GET['password'], $user ) ) {
 
+				// Do not store this since it is about to be set as a property of this object.
+				unset( $user['password'] );
+
+				// Set the matching user user.
 				$this->user = $user;
 				break;
 
