@@ -26,7 +26,7 @@ $simple_auth = new Php_Simple_Authentication( $config );
     	<?php
 
     	// Check if the user is NOT authenticated.
-    	if ( empty( $simple_auth->authenticated ) ) {
+    	if ( empty( $simple_auth->user ) ) {
 
     		?>
 	        <p>You are not authenticated. Try accessing this page with <code>?password=kind-of-good-password</code></p>

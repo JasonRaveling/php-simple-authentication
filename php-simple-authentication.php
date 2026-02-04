@@ -64,7 +64,12 @@ class Php_Simple_Authentication {
 			}
 		}
 
-		// The loop finished with no found user.
-		$this->user = array();
+		// Check if a user was found.
+		if ( empty( $this->user ) ) {
+
+			// The loop finished with no found user. Set a fallback value.
+			$this->user = array();
+
+		}
 	}
 }
