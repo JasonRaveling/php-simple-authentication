@@ -35,9 +35,9 @@ class Php_Simple_Authentication {
 	 *
 	 * @param array<int, array{username: string, password: string, privs: string}> $users Preconfigured usernames and passwords.
 	 */
-	public function __construct( array $users ) {
+	public function __construct( array $config ) {
 
-		$this->set_user( $users );
+		$this->set_user( $config['users'] );
 		$this->set_authenticated();
 
 	}
@@ -85,7 +85,7 @@ class Php_Simple_Authentication {
 		// Loop over each configured user type.
 		foreach ( $users as $user ) {
 
-			if ( ! empty( $_GET['pass'] ) && in_array( $_GET['pass'], $user ) ) {
+			if ( isset( $_GET ) && array_key_exists( 'password', $_GET ) && in_array( $_GET['password'], $user ) ) {
 
 				$this->user = $user;
 				break;
